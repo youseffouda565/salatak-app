@@ -108,6 +108,8 @@
       .phones img{border-radius:24px}
       .download{width:100%;justify-content:center}
     }
+    .visitor-counter{margin:18px auto 4px;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(233,201,121,.38);border-radius:999px;background:rgba(233,201,121,.09);color:var(--ink);font-weight:700}
+    .visitor-counter strong{color:var(--gold2);font-size:22px;font-variant-numeric:tabular-nums}
   </style>
 </head>
 <body>
@@ -118,7 +120,7 @@
         <a href="#features">المميزات</a>
         <a href="#screens">صور التطبيق</a>
         <a href="#install">طريقة التثبيت</a>
-        <a class="nav-download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.3/Salatak.apk" download>تنزيل التطبيق</a>
+        <a class="nav-download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.4/Salatak.apk" download>تنزيل التطبيق</a>
       </nav>
     </div>
   </header>
@@ -126,7 +128,7 @@
   <main>
     <div class="wrap hero">
       <div>
-        <span class="eyebrow">تطبيق أندرويد · الإصدار 3.3</span>
+        <span class="eyebrow">تطبيق أندرويد · الإصدار 3.4</span>
         <h1>صلاتك</h1>
         <p class="slogan">قرآن، أذكار، مواقيت صلاة</p>
         <p class="lead">
@@ -135,8 +137,8 @@
           قصص الأنبياء، وورد يومي يساعدك على الاستمرار.
         </p>
         <div class="actions">
-          <a class="download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.3/Salatak.apk" download>⬇ تنزيل صلاتك للأندرويد</a>
-          <div class="version"><b>الإصدار 3.3</b><br>حوالي 29 ميجا · أندرويد 8.0 أو أحدث</div>
+          <a class="download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.4/Salatak.apk" download>⬇ تنزيل صلاتك للأندرويد</a>
+          <div class="version"><b>الإصدار 3.4</b><br>حوالي 29 ميجا · أندرويد 8.0 أو أحدث</div>
         </div>
       </div>
       <div class="phones" aria-label="صور من تطبيق صلاتك">
@@ -182,7 +184,7 @@
         <div>
           <h2>ثبّت صلاتك في دقيقة</h2>
           <p>نزّل ملف التطبيق ثم افتحه من إشعار التنزيل أو من مجلد التنزيلات. إذا كان لديك إصدار سابق، ثبّت الجديد فوقه وستبقى بياناتك وآخر صفحة قراءة كما هي.</p>
-          <a class="download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.3/Salatak.apk" download>⬇ تنزيل الإصدار 3.3</a>
+          <a class="download" href="https://github.com/youseffouda565/salatak-app/releases/download/v3.4/Salatak.apk" download>⬇ تنزيل الإصدار 3.4</a>
         </div>
         <ol>
           <li><b>اضغط زر التنزيل</b> وانتظر اكتمال الملف.</li>
@@ -198,6 +200,19 @@
     <img src="assets/icon.jpg" alt="صلاتك">
     <div><b>صلاتك</b> · قرآن، أذكار، مواقيت صلاة</div>
     <div>بياناتك محفوظة على هاتفك. الاستماع للقرآن والراديو وفيديوهات القصص تحتاج إلى اتصال بالإنترنت.</div>
+    <div class="visitor-counter" aria-live="polite"><span>عدد زيارات الموقع</span><strong id="visitorCount">…</strong></div>
   </footer>
+  <script>
+    (function () {
+      var el = document.getElementById('visitorCount');
+      fetch('https://abacus.jasoncameron.dev/hit/salatak-yousef-565/website-visits', { cache: 'no-store' })
+        .then(function (response) { if (!response.ok) throw new Error('counter'); return response.json(); })
+        .then(function (data) {
+          var value = Number(data && data.value);
+          el.textContent = Number.isFinite(value) ? value.toLocaleString('ar-EG') : '—';
+        })
+        .catch(function () { el.textContent = '—'; });
+    })();
+  </script>
 </body>
 </html>
